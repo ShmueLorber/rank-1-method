@@ -1,0 +1,26 @@
+% Shared preamble for all TikZ panels: identical fonts/sizes/colors to rankone/style.py
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,bm}
+\usepackage{sansmath}
+\sansmath
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,decorations.pathmorphing,backgrounds,fit}
+% Okabe-Ito
+\definecolor{oiblack}{HTML}{000000}
+\definecolor{oiorange}{HTML}{E69F00}
+\definecolor{oisky}{HTML}{56B4E9}
+\definecolor{oigreen}{HTML}{009E73}
+\definecolor{oiyellow}{HTML}{F0E442}
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oiverm}{HTML}{D55E00}
+\definecolor{oipurple}{HTML}{CC79A7}
+\definecolor{oigrey}{HTML}{7F7F7F}
+\tikzset{
+  every picture/.style={font=\fontsize{7}{8.4}\selectfont, line width=0.6pt, >={Stealth[length=4pt]}},
+  site/.style={circle, draw, fill=white, minimum size=13pt, inner sep=0pt},
+  vac/.style={circle, draw, fill=oigrey!15, minimum size=15pt, inner sep=0pt},
+  box/.style={rounded corners=2pt, draw, align=center, inner sep=3pt},
+  panel/.style={font=\fontsize{8}{9.6}\selectfont\bfseries},
+}

@@ -1,0 +1,24 @@
+{
+  "N": 6,
+  "n_in": 2,
+  "n_networks": 20,
+  "seed": 1000,
+  "dephasing": 0.1,
+  "exit_rate": 0.05,
+  "loss_rate": 0.01,
+  "log10_stiffness": [
+    0,
+    -16
+  ],
+  "log10_step": 1,
+  "ref_dps": 70,
+  "dark_threshold": 1e-08,
+  "gmres_rtol": 1e-14,
+  "gmres_restart": 200,
+  "gmres_maxiter": 2000,
+  "eigs_sigma": 1e-14,
+  "arpack_tol": 1e-14,
+  "arpack_maxiter": 20000,
+  "slowest_internal_rate_est": 0.01,
+  "propagate_factor": 50
+}

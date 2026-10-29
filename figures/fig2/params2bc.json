@@ -1,0 +1,20 @@
+{
+  "seed": 2000,
+  "n_in": 4,
+  "gamma": 0.1,
+  "dephasing": 0.1,
+  "exit_rate": 0.05,
+  "loss_rate": 0.01,
+  "N_values": [4, 6, 8, 12, 16, 24, 32, 48, 64, 96],
+  "dense_D_max": 1700,
+  "repeats": 3,
+  "budget_b": 60.0,
+  "eigs_sigma": 1e-12,
+  "rk_t_final": 2000.0,
+  "rk_rtol": 1e-8,
+  "rk_atol": 1e-12,
+  "N_c": 19,
+  "M_max": 10000,
+  "repeats_c": 3,
+  "budget_c": 120.0
+}
