@@ -71,8 +71,6 @@ def err_panel(ax, methods, labels, lab, title):
     ax.yaxis.set_major_locator(LogLocator(numticks=10))
     ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_title(title, fontsize=7, pad=3)
-    ax.fill_between([], [], [], color=st.OI["grey"], alpha=0.3, lw=0,
-                    label="25--75\\% range, 20 networks")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handlelength=2.4,
               columnspacing=1.0)
     st.panel_label(ax, lab)
@@ -81,10 +79,8 @@ def err_panel(ax, methods, labels, lab, title):
 fig, axes = plt.subplots(2, 2, figsize=(st.DOUBLE, 6.2), gridspec_kw=dict(height_ratios=[1, 1]))
 
 err_panel(axes[0, 0],
-          ["ours", "trace_row", "trace_row_sitepop", "trace_row_coh", "null_svd", "eigs_si",
-           "propagate", "eig"],
-          ["rank-one (this work)", "trace-row, vacuum-population row",
-           "trace-row, site-population row", "trace-row, coherence row",
+          ["ours", "trace_row", "null_svd", "eigs_si", "propagate", "eig"],
+          ["rank-one (this work)", "trace-row, LU",
            "null space, SVD", "shift-invert eigensolver",
            r"propagation, $e^{\mathcal{L}t}$", "eigenvector, dense eig"],
           "a", "direct solvers")
@@ -93,11 +89,6 @@ err_panel(axes[0, 1],
           [r"rank-one, GMRES on $A_{ee}$", r"trace-row, GMRES on $\mathcal{L}$",
            "Krylov null space (ARPACK)"],
           r"a$'$", "iterative / Krylov solvers")
-# dashed-line key
-axes[0, 1].plot([], [], color="k", lw=1.0, label=r"relative, excited block")
-axes[0, 1].plot([], [], color="k", lw=0.7, ls="--", label=r"absolute, full state")
-axes[0, 1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handlelength=2.4,
-                  columnspacing=1.0)
 
 
 def fit_slope(x, y, n=4):
@@ -159,7 +150,16 @@ hb, lb = axes[1, 0].get_legend_handles_labels()
 hc, lc = axes[1, 1].get_legend_handles_labels()
 handles = [hb[0], hb[1], hb[2], hb[3], hb[4], hb[5]]
 labels = ["rank-one (this work)", "rank-one, each further source (b)", lb[2], lb[3], lb[4], lb[5]]
-fig.tight_layout(h_pad=0.6, w_pad=1.5, rect=(0, 0.05, 1, 1))
+fig.tight_layout(h_pad=0.6, w_pad=1.5, rect=(0, 0.05, 1, 0.955))
+# shared line-style key for (a) and (a'), above both panels
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+key = [Line2D([], [], color="k", lw=1.0), Line2D([], [], color="k", lw=0.7, ls="--"),
+       Patch(color=st.OI["grey"], alpha=0.3, lw=0)]
+fig.legend(key, ["solid: relative error, excited block", "dashed: absolute error, full state",
+                 "25--75\\% range, 20 networks"],
+           loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), columnspacing=1.6,
+           handlelength=2.6, frameon=False)
 fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.005),
            columnspacing=1.4, handlelength=2.6)
 fig.savefig(HERE / "fig2.pdf")
