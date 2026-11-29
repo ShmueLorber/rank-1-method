@@ -19,16 +19,49 @@ code/tests/        unit tests for every identity used in the paper
 figures/fig1/      Fig. 1 — theoretical operation count (params.json holds every constant)
 figures/fig2/      Fig. 2 — measured accuracy vs stiffness and runtimes
                    data2a.py (accuracy), bench2bc.py (runtimes), make2.py (plot)
+figures/fig4/      Fig. 4 — training a quantum classification network, old vs rank-one route
+                   fig4lib.py (both routes + data), validate.py (cross-check),
+                   run_training.py and size_sweep.py (data), make4.py (plot),
+                   results/ (the data shown in the paper)
 ```
 
 ## Reproduce
 
 ```bash
-pip install numpy scipy matplotlib mpmath pytest
+pip install -r requirements.txt
 cd code && python -m pytest -q tests
 cd ../figures/fig1 && python make1.py
 cd ../fig2 && python data2a.py && python bench2bc.py && python make2.py
 ```
+
+### Fig. 4
+
+Fig. 4 also uses [QTN_Library](https://github.com/ShmueLorber/QTN_Library) (Hamiltonian,
+Liouvillian and cost of the published QCN model). Clone it **next to** this repository and
+check out the commit the paper's results were produced with:
+
+```bash
+git clone https://github.com/ShmueLorber/QTN_Library.git
+cd QTN_Library && git checkout f9467d8 && cd ..
+```
+
+```
+some-folder/
+├── QTN_Library/
+└── rank-1-method/
+```
+
+To keep it elsewhere, set the environment variable `QTN_LIBRARY` to its path.
+Then, from `figures/fig4`:
+
+```bash
+bash run_all.sh      # regenerates every file in results/ (long: includes the slow old route)
+python make4.py      # plots fig4.pdf from results/
+```
+
+`results/` already holds the paper's data, so `python make4.py` alone redraws the figure.
+On Windows without bash, run the `python` lines of `run_all.sh` one by one, after setting
+`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` and `MKL_NUM_THREADS=1`.
 
 Figures are rendered through pdflatex (matplotlib pgf backend) with Helvetica + sansmath,
 so a TeX installation with `helvet`, `sansmath` and `xcolor` is required.
