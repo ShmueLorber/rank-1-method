@@ -38,11 +38,11 @@ cd ../fig2 && python data2a.py && python bench2bc.py && python make2.py
 
 Fig. 4 also uses [QTN_Library](https://github.com/ShmueLorber/QTN_Library) (Hamiltonian,
 Liouvillian and cost of the published QCN model). Clone it **next to** this repository and
-check out the commit the paper's results were produced with:
+check out the version the paper's results were produced with (v1.0):
 
 ```bash
 git clone https://github.com/ShmueLorber/QTN_Library.git
-cd QTN_Library && git checkout f9467d8 && cd ..
+cd QTN_Library && git checkout v1.0 && cd ..
 ```
 
 ```
