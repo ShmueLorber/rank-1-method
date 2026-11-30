@@ -1,4 +1,4 @@
-"""Fig. 2(b, c) benchmarks: measured wall time.
+"""Fig. 3(b, c) benchmarks: measured wall time.
 
 (b) one source, runtime versus N (D = (N+1)^2), sparse-coupled random networks.
 (c) fixed N (D = 400, as in Fig. 1), total runtime versus number of sources M.
@@ -32,7 +32,7 @@ import rankone as ro  # noqa: E402
 from rankone.core import vec  # noqa: E402
 
 warnings.filterwarnings("ignore")
-P = json.loads((HERE / "params2bc.json").read_text())
+P = json.loads((HERE / "params3bc.json").read_text())
 n_in = P["n_in"]
 gamma = P["gamma"]
 
@@ -233,7 +233,7 @@ if __name__ == "__main__":
     (HERE / "hardware.json").write_text(json.dumps(hw, indent=2))
     if "b" in which:
         rb = bench_b()
-        np.savez(HERE / "fig2b_data.npz", N=np.array(P["N_values"]), **rb)
+        np.savez(HERE / "fig3b_data.npz", N=np.array(P["N_values"]), **rb)
     if "c" in which:
         rc = bench_c()
-        np.savez(HERE / "fig2c_data.npz", **rc)
+        np.savez(HERE / "fig3c_data.npz", **rc)

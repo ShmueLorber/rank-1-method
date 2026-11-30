@@ -1,4 +1,4 @@
-"""Fig. 2(a) data: NESS error versus stiffness gamma/||A_ee|| for every solver.
+"""Fig. 3(a) data: NESS error versus stiffness gamma/||A_ee|| for every solver.
 
 Error metric: relative trace-norm error of the EXCITED block,
     ||rho_exc - rho_exc_ref||_1 / ||rho_exc_ref||_1,
@@ -25,7 +25,7 @@ from rankone.core import _normalize, unvec, vec  # noqa: E402
 from rankone.reference import ness_mpmath  # noqa: E402
 
 warnings.filterwarnings("ignore")
-P = json.loads((HERE / "params2a.json").read_text())
+P = json.loads((HERE / "params3a.json").read_text())
 N, n_in = P["N"], P["n_in"]
 stiff = 10.0 ** np.arange(P["log10_stiffness"][0], P["log10_stiffness"][1] - 1, -P["log10_step"])
 
@@ -129,7 +129,7 @@ while k < P["n_networks"]:
     print(f"network {k + 1}/{P['n_networks']} (seed {seed}) done, {time.time() - t0:.0f}s", flush=True)
     k += 1
 
-np.savez(HERE / "fig2a_data.npz", stiffness=stiff, p_exc=p_exc, rejected=np.array(rejected),
+np.savez(HERE / "fig3a_data.npz", stiffness=stiff, p_exc=p_exc, rejected=np.array(rejected),
          **{f"err_{m}": v for m, v in err.items()}, **{f"abs_{m}": v for m, v in err_abs.items()})
 print("rejected (dark) networks:", rejected)
 for m in METHODS:

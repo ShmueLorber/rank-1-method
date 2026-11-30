@@ -19,10 +19,11 @@ import scipy.linalg as sla
 from scipy.sparse.linalg import splu
 
 # QTN_Library (Lorber) is used read-only for H_from_vec, build_L_plain and the cost.
-# Default location: sibling of the Rank1_Method project (PycharmProjects/QTN_Library);
-# override with the QTN_LIBRARY environment variable.
+# Default location: next to this repository (some-folder/QTN_Library beside
+# some-folder/rank-1-method, as in the README); override with the QTN_LIBRARY
+# environment variable.
 QTN_LIBRARY = os.environ.get('QTN_LIBRARY', os.path.abspath(
-    os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'QTN_Library')))
+    os.path.join(os.path.dirname(__file__), '..', '..', '..', 'QTN_Library')))
 sys.path.insert(0, QTN_LIBRARY)
 from core.hamiltonian import H_from_vec
 from core.lindblad import build_L_plain

@@ -17,13 +17,16 @@ code/rankone/      the method: Liouvillian builder, factor-once solver, adjoint 
                    high-precision mpmath reference, model networks, figure style
 code/tests/        unit tests for every identity used in the paper
 figures/fig1/      Fig. 1 — theoretical operation count (params.json holds every constant)
-figures/fig2/      Fig. 2 — measured accuracy vs stiffness and runtimes
-                   data2a.py (accuracy), bench2bc.py (runtimes), make2.py (plot)
+figures/fig3/      Fig. 3 — measured accuracy vs stiffness and runtimes
+                   data3a.py (accuracy), bench3bc.py (runtimes), make3.py (plot)
 figures/fig4/      Fig. 4 — training a quantum classification network, old vs rank-one route
                    fig4lib.py (both routes + data), validate.py (cross-check),
                    run_training.py and size_sweep.py (data), make4.py (plot),
                    results/ (the data shown in the paper)
 ```
+
+Fig. 2 of the paper (block structure of the Liouvillian) is a schematic with no data,
+so it has no folder here.
 
 ## Reproduce
 
@@ -31,7 +34,7 @@ figures/fig4/      Fig. 4 — training a quantum classification network, old vs 
 pip install -r requirements.txt
 cd code && python -m pytest -q tests
 cd ../figures/fig1 && python make1.py
-cd ../fig2 && python data2a.py && python bench2bc.py && python make2.py
+cd ../fig3 && python data3a.py && python bench3bc.py && python make3.py
 ```
 
 ### Fig. 4
@@ -66,7 +69,7 @@ On Windows without bash, run the `python` lines of `run_all.sh` one by one, afte
 Figures are rendered through pdflatex (matplotlib pgf backend) with Helvetica + sansmath,
 so a TeX installation with `helvet`, `sansmath` and `xcolor` is required.
 Benchmarks run single-threaded (`OMP_NUM_THREADS=1`); the machine used is recorded in
-`figures/fig2/hardware.json`.
+`figures/fig3/hardware.json`.
 
 ## Notation
 

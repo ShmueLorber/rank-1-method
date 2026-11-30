@@ -1,4 +1,4 @@
-"""Fig. 2: numerical validation (measured).
+"""Fig. 3: numerical validation (measured).
 
 (a) error versus stiffness, direct solvers         (a') same, iterative / Krylov solvers
 (b) wall time for one source versus D               (c) total wall time versus number of sources N_psi
@@ -18,10 +18,10 @@ st.setup()
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import LogLocator, NullFormatter  # noqa: E402
 
-A = np.load(HERE / "fig2a_data.npz")
-B = np.load(HERE / "fig2b_data.npz") if (HERE / "fig2b_data.npz").exists() else None
-C = np.load(HERE / "fig2c_data.npz") if (HERE / "fig2c_data.npz").exists() else None
-Pc = json.loads((HERE / "params2bc.json").read_text())
+A = np.load(HERE / "fig3a_data.npz")
+B = np.load(HERE / "fig3b_data.npz") if (HERE / "fig3b_data.npz").exists() else None
+C = np.load(HERE / "fig3c_data.npz") if (HERE / "fig3c_data.npz").exists() else None
+Pc = json.loads((HERE / "params3bc.json").read_text())
 
 S = A["stiffness"]
 FLOOR = 1e-17          # plotting floor for errors below double-precision resolution
@@ -103,7 +103,7 @@ def fit_slope(x, y, n=4):
 ax = axes[1, 0]
 slopes = []
 if B is None:
-    fig.savefig(HERE / "fig2_preview_a.pdf"); raise SystemExit("only (a) rendered")
+    fig.savefig(HERE / "fig3_preview_a.pdf"); raise SystemExit("only (a) rendered")
 D = (B["N"] + 1) ** 2
 for m, lbl, ls in [("ours", "rank-one, factor + solve", "-"),
                    ("ours_solve", "rank-one, each further source", ":"),
@@ -162,5 +162,5 @@ fig.legend(key, ["solid: relative error, excited block", "dashed: absolute error
            handlelength=2.6, frameon=False)
 fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.005),
            columnspacing=1.4, handlelength=2.6)
-fig.savefig(HERE / "fig2.pdf")
+fig.savefig(HERE / "fig3.pdf")
 print("saved")

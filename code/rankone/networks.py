@@ -1,4 +1,4 @@
-"""Model networks: seeded random networks (Fig. 2), the driven dimer (Fig. 1d)."""
+"""Model networks: seeded random networks (Fig. 3), the driven dimer (Fig. 1d)."""
 import numpy as np
 
 from .core import Network

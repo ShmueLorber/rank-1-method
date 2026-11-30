@@ -6,7 +6,7 @@ For each M: one random H (scale 0.5), the 40 overlap training states.
              N_SAMPLE states and multiplied by N_TS (stated in the caption).
   new      : rank-one cost of the whole batch (one LU + n_in(n_in+1)/2 basis solves)
   new_grad : rank-one cost + exact adjoint gradient (+ q adjoint solves)
-Single-threaded (OMP_NUM_THREADS=1), as for Fig. 2.  Writes results/size_sweep.npz
+Single-threaded (OMP_NUM_THREADS=1), as for Fig. 3.  Writes results/size_sweep.npz
 """
 import time, json, numpy as np
 from fig4lib import Net, overlap_dataset, onehot

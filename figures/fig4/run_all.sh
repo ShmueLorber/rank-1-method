@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce every Fig. 4 data file (single-threaded, as Fig. 2).
+# Reproduce every Fig. 4 data file (single-threaded, as Fig. 3).
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 set -e
 python3 validate.py
