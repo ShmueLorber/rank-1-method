@@ -71,6 +71,27 @@ class Net:
         A = self.A(H_vec).toarray()
         return np.array([self._pop(self.rho_old(A, psi))[0] for psi in X])
 
+    # ---------------- TRACE-ROW route: sparse LU per state -----------------
+    def cost_trace_row(self, H_vec, X, T):
+        """Standard sparse direct route, without rank-one reuse: replace the vacuum-population
+        row of L by the trace functional and refactorize (sparse LU) for every state."""
+        l = self.l
+        A = self.A(H_vec).tolil()
+        A[0, :] = np.eye(l).flatten(order='F')                # <<I| (trace row)
+        A = A.tocsc()
+        b = np.zeros(l * l, complex)
+        b[0] = 1.0
+        c = 0.0
+        for psi, t in zip(X, T):
+            u = build_psihelp_vec(psi, self.l, self.k)        # gamma_in = 1
+            u[0] = 0.0                                        # row 0 is the trace row
+            nz = np.flatnonzero(u)
+            L = (A + sp.csc_matrix((u[nz], (nz, np.zeros(len(nz), int))), shape=A.shape)).tocsc()
+            rho = splu(L).solve(b).reshape(l, l, order='F')
+            val, _ = population_squared_distance_cost(*self._pop(rho), t, rho, self.out_sl)
+            c += val
+        return c / len(X)
+
     # ---------------- NEW route: one LU, basis solves, q adjoints ----------
     def _basis(self, lu):
         l, k = self.l, self.k

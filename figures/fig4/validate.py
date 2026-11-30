@@ -15,6 +15,7 @@ for name,(k,m,q),data in [('overlap',(2,4,2),overlap_dataset())]:
         e=np.zeros_like(H); e[i]=1e-6; fd.append((net.cost_new(H+e,Xtr,T)-net.cost_new(H-e,Xtr,T))/2e-6)
     print(name,'N_TS',len(Xtr),'Nval',len(Xva),'dim',net.dim,'l',net.l)
     print('  cost lib/new/old',cL,cN,cO,' |new-old|',abs(cN-cO),' |new-lib|',abs(cN-cL))
+    print('  |new-trace_row|',abs(cN-net.cost_trace_row(H,Xtr,T)))
     print('  grad |new-lib|/|lib|',np.linalg.norm(gN-gL)/np.linalg.norm(gL),' FD rel err',np.max(np.abs(np.array(fd)-gN[idx]))/np.max(abs(gN[idx])))
     po=net.pops_old(H,Xva[:50]); pn=net.pops_new(H,Xva[:50]); pn=pn/pn.sum(1,keepdims=True); po=po/po.sum(1,keepdims=True)
     print('  val pops max diff',np.abs(po-pn).max())

@@ -62,6 +62,10 @@ bash run_all.sh      # regenerates every file in results/ (long: includes the sl
 python make4.py      # plots fig4.pdf from results/
 ```
 
+`python size_sweep.py trace_row` times only the standard sparse route (trace-row replacement,
+a new sparse LU for every training vector) against the rank-one route, and writes
+`results/size_sweep_trace_row.npz` without touching the Fig. 4(c) data.
+
 `results/` already holds the paper's data, so `python make4.py` alone redraws the figure.
 On Windows without bash, run the `python` lines of `run_all.sh` one by one, after setting
 `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` and `MKL_NUM_THREADS=1`.
